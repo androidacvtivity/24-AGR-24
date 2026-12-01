@@ -1,0 +1,63 @@
+var from = "";
+
+$(document).ready(function () {
+    form = $("#formDenShort").val();
+    f24AGR_ANUAL_CAPI_I();
+});
+
+$(function () {
+    $("input:not([type='button']):not([readonly]):not([disabled])").on("change", function (e) {
+        f24AGR_ANUAL_CAPI_I();
+    });
+});
+
+function f24AGR_ANUAL_CAPI_I() {
+
+    var R1120_C1 = $("#27_371_120770_1120_1");
+    var R1120_C3 = $("#27_371_120770_1120_3");
+    var R1120_C4 = $("#27_371_120770_1120_4");
+    var R1120_C5 = $("#27_371_120770_1120_5");
+    var R1120_C6 = $("#27_371_120770_1120_6");
+    var R1120_C9 = $("#27_371_120770_1120_9");
+
+    var R1130_C1 = $("#27_371_120771_1130_1");
+    var R1130_C3 = $("#27_371_120771_1130_3");
+    var R1130_C4 = $("#27_371_120771_1130_4");
+    var R1130_C5 = $("#27_371_120771_1130_5");
+    var R1130_C6 = $("#27_371_120771_1130_6");
+    var R1130_C9 = $("#27_371_120771_1130_9");
+
+    var R1150_C1 = $("#27_371_120773_1150_1");
+    var R1150_C3 = $("#27_371_120773_1150_3");
+    var R1150_C4 = $("#27_371_120773_1150_4");
+    var R1150_C5 = $("#27_371_120773_1150_5");
+    var R1150_C6 = $("#27_371_120773_1150_6");
+    var R1150_C9 = $("#27_371_120773_1150_9");
+
+    var R1160_C1 = $("#27_371_120774_1160_1");
+    var R1160_C3 = $("#27_371_120774_1160_3");
+    var R1160_C4 = $("#27_371_120774_1160_4");
+    var R1160_C5 = $("#27_371_120774_1160_5");
+    var R1160_C6 = $("#27_371_120774_1160_6");
+    var R1160_C9 = $("#27_371_120774_1160_9");
+
+    R1160_C1.prop("readonly", true);
+    R1160_C3.prop("readonly", true);
+    R1160_C4.prop("readonly", true);
+    R1160_C5.prop("readonly", true);
+    R1160_C6.prop("readonly", true);
+    R1160_C9.prop("readonly", true);
+
+    seteazaRezultat(R1160_C1, Number(R1120_C1.val()) + Number(R1130_C1.val()) - Number(R1150_C1.val()));
+    seteazaRezultat(R1160_C3, Number(R1120_C3.val()) + Number(R1130_C3.val()) - Number(R1150_C3.val()));
+    seteazaRezultat(R1160_C4, Number(R1120_C4.val()) + Number(R1130_C4.val()) - Number(R1150_C4.val()));
+    seteazaRezultat(R1160_C5, Number(R1120_C5.val()) + Number(R1130_C5.val()) - Number(R1150_C5.val()));
+    seteazaRezultat(R1160_C6, Number(R1120_C6.val()) + Number(R1130_C6.val()) - Number(R1150_C6.val()));
+    seteazaRezultat(R1160_C9, Number(R1120_C9.val()) + Number(R1130_C9.val()) - Number(R1150_C9.val()));
+
+}
+
+function seteazaRezultat(celula, rezultat) {
+    var valoare = rezultat.toFixed(2);
+    celula.val(Number(valoare) === 0 ? "" : valoare);
+}

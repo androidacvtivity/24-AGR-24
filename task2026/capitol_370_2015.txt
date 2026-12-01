@@ -1,0 +1,48 @@
+var from = "";
+
+$(document).ready(function () {
+    form = $("#formDenShort").val();
+    f24AGR_CAPII_II();
+});
+
+$(function () {
+    // OnKeyPress ```````````````````````````````````````````````````````````````````````````````
+    $("input:not([type='button']):not([readonly]):not([disabled])").on("change", function (e) {
+        f24AGR_CAPII_II();
+    });
+});
+
+function f24AGR_CAPII_II() {
+    var idMd = {
+        4100: 126676,
+        4130: 126941,
+        4140: 126675,
+        4160: 126942,
+        4180: 126943,
+        4200: 126947,
+        4220: 126950,
+        4230: 126951
+    };
+    var activ4130 = "1XX1X11X1X11";
+
+    function celula(rind, col) {
+        return $("#27_370_" + idMd[rind] + "_" + rind + "_" + col);
+    }
+
+    function valoare(rind, col) {
+        // Coloanele inactive din r.4130 nu participa la calcul.
+        if (rind === 4130 && activ4130.charAt(col - 1) !== "1") return 0;
+        var v = celula(rind, col).val();
+        return v == null || v === "" ? 0 : Number(v);
+    }
+
+    for (var col = 1; col <= 12; col++) {
+        var rezultat = valoare(4100, col) + valoare(4130, col) + valoare(4140, col)
+                     - valoare(4160, col) - valoare(4180, col)
+                     - valoare(4200, col) - valoare(4220, col);
+        var total = celula(4230, col);
+        total.prop("readonly", true);
+        var rotunjit = Number(rezultat.toFixed(0));
+        total.val(!isFinite(rotunjit) || rotunjit === 0 ? "" : rotunjit);
+    }
+}

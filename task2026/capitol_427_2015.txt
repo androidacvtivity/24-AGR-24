@@ -1,0 +1,37 @@
+$(document).ready(function () {
+    f24AGR_ANUAL_CAPII();
+});
+
+$(function () {
+    $("input:not([type='button']):not([readonly]):not([disabled])").on("change", function () {
+        f24AGR_ANUAL_CAPII();
+    });
+});
+
+function f24AGR_ANUAL_CAPII() {
+
+    var R2110_C1 = $("#27_427_120913_2110_1");
+    var R2111_C1 = $("#27_427_120914_2111_1");
+    var R2112_C1 = $("#27_427_120804_2112_1");
+
+    var R2130_C1 = $("#27_427_120915_2130_1");
+    var R2131_C1 = $("#27_427_120918_2131_1");
+    var R2132_C1 = $("#27_427_120917_2132_1");
+
+    var R2170_C1 = $("#27_427_120922_2170_1");
+    var R2171_C1 = $("#27_427_120923_2171_1");
+    var R2172_C1 = $("#27_427_120924_2172_1");
+
+    R2110_C1.prop("readonly", true);
+    R2130_C1.prop("readonly", true);
+    R2170_C1.prop("readonly", true);
+
+    function seteazaRezultat(celula, rezultat) {
+        var valoare = rezultat.toFixed(0);
+        celula.val(Number(valoare) === 0 ? "" : valoare);
+    }
+
+    seteazaRezultat(R2110_C1, Number(R2111_C1.val()) + Number(R2112_C1.val()));
+    seteazaRezultat(R2130_C1, Number(R2131_C1.val()) + Number(R2132_C1.val()));
+    seteazaRezultat(R2170_C1, Number(R2171_C1.val()) + Number(R2172_C1.val()));
+}

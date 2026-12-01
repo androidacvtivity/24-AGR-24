@@ -1,0 +1,136 @@
+var from = "";
+
+$(document).ready(function () {
+    form = $("#formDenShort").val();
+    f24AGR_ANUAL_CAPI();
+});
+
+$(function () {
+    // OnKeyPress ```````````````````````````````````````````````````````````````````````````````
+    $("input:not([type='button']):not([readonly]):not([disabled])").on("change", function (e) {
+        f24AGR_ANUAL_CAPI();
+    });
+});
+
+
+function f24AGR_ANUAL_CAPI() {
+
+    var R3100_C1 = $("#27_369_120927_3100_1");
+    var R3110_C1 = $("#27_369_120928_3110_1");
+    var R3120_C1 = $("#27_369_120929_3120_1");
+    var R3121_C1 = $("#27_369_120930_3121_1");
+    var R3122_C1 = $("#27_369_120926_3122_1");
+    var R3130_C1 = $("#27_369_120932_3130_1");
+    var R3131_C1 = $("#27_369_120933_3131_1");
+    var R3132_C1 = $("#27_369_120934_3132_1");
+    var R3133_C1 = $("#27_369_120935_3133_1");
+    var R3134_C1 = $("#27_369_120931_3134_1");
+    var R3140_C1 = $("#27_369_120936_3140_1");
+    var R3141_C1 = $("#27_369_120937_3141_1");
+    var R3142_C1 = $("#27_369_120938_3142_1");
+    var R3143_C1 = $("#27_369_120939_3143_1");
+    var R3144_C1 = $("#27_369_120940_3144_1");
+    var R3145_C1 = $("#27_369_120941_3145_1");
+    var R3146_C1 = $("#27_369_120942_3146_1");
+    var R3147_C1 = $("#27_369_120943_3147_1");
+    var R3148_C1 = $("#27_369_120944_3148_1");
+    var R3149_C1 = $("#27_369_120945_3149_1");
+    var R3150_C1 = $("#27_369_120946_3150_1");
+    var R3151_C1 = $("#27_369_120947_3151_1");
+    var R3160_C1 = $("#27_369_120948_3160_1");
+    var R3170_C1 = $("#27_369_120949_3170_1");
+    var R3180_C1 = $("#27_369_120950_3180_1");
+    var R3190_C1 = $("#27_369_120951_3190_1");
+    var R3191_C1 = $("#27_369_120952_3191_1");
+    var R3192_C1 = $("#27_369_120953_3192_1");
+    var R3193_C1 = $("#27_369_120954_3193_1");
+    var R3200_C1 = $("#27_369_120955_3200_1");
+    var R3210_C1 = $("#27_369_120957_3210_1");
+    var R3220_C1 = $("#27_369_120958_3220_1");
+    var R3221_C1 = $("#27_369_120959_3221_1");
+    var R3223_C1 = $("#27_369_120956_3223_1");
+    var R3230_C1 = $("#27_369_120962_3230_1");
+    var R3240_C1 = $("#27_369_120961_3240_1");
+    var R3250_C1 = $("#27_369_120963_3250_1");
+    var R3251_C1 = $("#27_369_120965_3251_1");
+    var R3252_C1 = $("#27_369_120966_3252_1");
+    var R3260_C1 = $("#27_369_120964_3260_1");
+    var R3270_C1 = $("#27_369_120967_3270_1");
+    var R3290_C1 = $("#27_369_120970_3290_1");
+    var R3300_C1 = $("#27_369_120968_3300_1");
+    var R3301_C1 = $("#27_369_120972_3301_1");
+    var R3302_C1 = $("#27_369_120973_3302_1");
+    var R3320_C1 = $("#27_369_120974_3320_1");
+    var R3330_C1 = $("#27_369_120975_3330_1");
+    var R3370_C1 = $("#27_369_120981_3370_1");
+    var R3371_C1 = $("#27_369_126661_3371_1");
+    var R3372_C1 = $("#27_369_126662_3372_1");
+    var R3380_C1 = $("#27_369_126660_3380_1");
+    var R3381_C1 = $("#27_369_126665_3381_1");
+    var R3382_C1 = $("#27_369_126666_3382_1");
+    var R3383_C1 = $("#27_369_126667_3383_1");
+    var R3384_C1 = $("#27_369_126668_3384_1");
+    var R3385_C1 = $("#27_369_126669_3385_1");
+    var R3386_C1 = $("#27_369_126670_3386_1");
+    var R3390_C1 = $("#27_369_126671_3390_1");
+    var R3400_C1 = $("#27_369_126664_3400_1");
+    var R3401_C1 = $("#27_369_126673_3401_1");
+    var R3402_C1 = $("#27_369_126674_3402_1");
+    var R3403_C1 = $("#27_369_126672_3403_1");
+
+    // Readonly: calculated cells
+    R3100_C1.prop("readonly", true);
+    R3120_C1.prop("readonly", true);
+    R3130_C1.prop("readonly", true);
+    R3132_C1.prop("readonly", true);
+    R3140_C1.prop("readonly", true);
+    R3141_C1.prop("readonly", true);
+    R3145_C1.prop("readonly", true);
+    R3146_C1.prop("readonly", true);
+    R3149_C1.prop("readonly", true);
+    R3160_C1.prop("readonly", true);
+    R3190_C1.prop("readonly", true);
+    R3200_C1.prop("readonly", true);
+    R3220_C1.prop("readonly", true);
+    R3230_C1.prop("readonly", true);
+    R3240_C1.prop("readonly", true);
+    R3250_C1.prop("readonly", true);
+    R3290_C1.prop("readonly", true);
+    R3300_C1.prop("readonly", true);
+    R3330_C1.prop("readonly", true);
+    R3370_C1.prop("readonly", true);
+    R3380_C1.prop("readonly", true);
+    R3390_C1.prop("readonly", true);
+    R3400_C1.prop("readonly", true);
+
+    // Zero is displayed as an empty cell; integer precision.
+    function setValueIfNonZero(element, value) {
+        var parsedValue = Number(value.toFixed(0));
+        element.val(!isFinite(parsedValue) || parsedValue === 0 ? "" : parsedValue);
+    }
+
+    // Calculate subtotals before dependent totals.
+    setValueIfNonZero(R3120_C1, Number(R3121_C1.val()) + Number(R3122_C1.val()));
+    setValueIfNonZero(R3100_C1, Number(R3110_C1.val()) + Number(R3120_C1.val()));
+    setValueIfNonZero(R3132_C1, Number(R3133_C1.val()) + Number(R3134_C1.val()));
+    setValueIfNonZero(R3130_C1, Number(R3131_C1.val()) + Number(R3132_C1.val()));
+    setValueIfNonZero(R3141_C1, Number(R3142_C1.val()) + Number(R3143_C1.val()) + Number(R3144_C1.val()));
+    setValueIfNonZero(R3146_C1, Number(R3147_C1.val()) + Number(R3148_C1.val()));
+    setValueIfNonZero(R3149_C1, Number(R3150_C1.val()) + Number(R3151_C1.val()));
+    setValueIfNonZero(R3145_C1, Number(R3146_C1.val()) + Number(R3149_C1.val()));
+    setValueIfNonZero(R3140_C1, Number(R3141_C1.val()) + Number(R3145_C1.val()));
+    setValueIfNonZero(R3160_C1, Number(R3100_C1.val()) + Number(R3130_C1.val()) + Number(R3140_C1.val()));
+    setValueIfNonZero(R3190_C1, Number(R3191_C1.val()) + Number(R3192_C1.val()) + Number(R3193_C1.val()));
+    setValueIfNonZero(R3220_C1, Number(R3221_C1.val()) + Number(R3223_C1.val()));
+    setValueIfNonZero(R3200_C1, Number(R3210_C1.val()) + Number(R3220_C1.val()));
+    setValueIfNonZero(R3230_C1, Number(R3170_C1.val()) + Number(R3180_C1.val()) + Number(R3190_C1.val()) + Number(R3200_C1.val()));
+    setValueIfNonZero(R3250_C1, Number(R3251_C1.val()) + Number(R3252_C1.val()));
+    setValueIfNonZero(R3240_C1, Number(R3250_C1.val()) + Number(R3260_C1.val()) + Number(R3270_C1.val()));
+    setValueIfNonZero(R3300_C1, Number(R3301_C1.val()) + Number(R3302_C1.val()));
+    setValueIfNonZero(R3290_C1, Number(R3300_C1.val()) + Number(R3320_C1.val()));
+    setValueIfNonZero(R3330_C1, Number(R3240_C1.val()) + Number(R3290_C1.val()));
+    setValueIfNonZero(R3370_C1, Number(R3371_C1.val()) + Number(R3372_C1.val()));
+    setValueIfNonZero(R3380_C1, Number(R3381_C1.val()) + Number(R3382_C1.val()) + Number(R3383_C1.val()) + Number(R3384_C1.val()) + Number(R3385_C1.val()) + Number(R3386_C1.val()));
+    setValueIfNonZero(R3390_C1, Number(R3370_C1.val()) + Number(R3380_C1.val()));
+    setValueIfNonZero(R3400_C1, Number(R3401_C1.val()) + Number(R3402_C1.val()) + Number(R3403_C1.val()));
+}
