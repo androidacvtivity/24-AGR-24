@@ -1,0 +1,56 @@
+-- CONTROL: 27-028
+-- FORM: 27 (24-AGR anual)
+-- CAPITOL: 371; CAPITOL_VERS: 2015
+-- Actualizare 2026, conform task2026/capitol_371_2015_v3.txt
+-- FORMULA: R1160 = R1110 + R1130 - R1150, COL(1,3,4,5,6,9)
+-- PRIORITATEA: 1; STATUT: 1
+SELECT
+    'Col.' || T.NR_COLUMN || ': Rind.1160 = ' || T.R1160 ||
+    ' <> Rind.(1110+1130-1150) = ' ||
+    ROUND(T.R1110 + T.R1130 - T.R1150, 2) AS REZULTAT
+FROM
+(
+    SELECT
+        CC.NR_COLUMN,
+        CIS2.NVAL(SUM(CASE WHEN D.RIND = '1110' THEN
+            DECODE(CC.NR_COLUMN, 1, D.COL1, 3, D.COL3,
+                   4, D.COL4, 5, D.COL5, 6, D.COL6, 9, D.COL9)
+            ELSE 0 END)) AS R1110,
+        CIS2.NVAL(SUM(CASE WHEN D.RIND = '1130' THEN
+            DECODE(CC.NR_COLUMN, 1, D.COL1, 3, D.COL3,
+                   4, D.COL4, 5, D.COL5, 6, D.COL6, 9, D.COL9)
+            ELSE 0 END)) AS R1130,
+        CIS2.NVAL(SUM(CASE WHEN D.RIND = '1150' THEN
+            DECODE(CC.NR_COLUMN, 1, D.COL1, 3, D.COL3,
+                   4, D.COL4, 5, D.COL5, 6, D.COL6, 9, D.COL9)
+            ELSE 0 END)) AS R1150,
+        CIS2.NVAL(SUM(CASE WHEN D.RIND = '1160' THEN
+            DECODE(CC.NR_COLUMN, 1, D.COL1, 3, D.COL3,
+                   4, D.COL4, 5, D.COL5, 6, D.COL6, 9, D.COL9)
+            ELSE 0 END)) AS R1160
+    FROM CIS2.VW_DATA_ALL_TEMP D
+    CROSS JOIN
+    (
+        SELECT 1 AS NR_COLUMN FROM DUAL UNION ALL
+        SELECT 3 FROM DUAL UNION ALL
+        SELECT 4 FROM DUAL UNION ALL
+        SELECT 5 FROM DUAL UNION ALL
+        SELECT 6 FROM DUAL UNION ALL
+        SELECT 9 FROM DUAL
+    ) CC
+    WHERE
+        (D.PERIOADA = :PERIOADA) AND
+        (D.CUIIO = :CUIIO) AND
+        (D.CUIIO_VERS = :CUIIO_VERS OR :CUIIO_VERS = -1) AND
+        (D.FORM = :FORM) AND
+        (D.FORM_VERS = :FORM_VERS) AND
+        (D.CAPITOL = :CAPITOL OR :CAPITOL = -1) AND
+        (D.CAPITOL_VERS = :CAPITOL_VERS OR :CAPITOL_VERS = -1) AND
+        (D.ID_MD = :ID_MD OR :ID_MD = -1) AND
+        D.FORM = 27 AND
+        D.CAPITOL = 371 AND
+        D.CAPITOL_VERS = 2015 AND
+        D.RIND IN ('1110', '1130', '1150', '1160')
+    GROUP BY CC.NR_COLUMN
+) T
+WHERE T.R1160 <> ROUND(T.R1110 + T.R1130 - T.R1150, 2)
