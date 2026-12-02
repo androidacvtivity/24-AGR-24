@@ -13,3 +13,7 @@ curenta --BAZA_2025_VW_DATA_ALL.xlsx
 
 Acum trebuie sa creiem validarile in CIS2 pentru anul 2026 incepem cu - autosuma din capitol=371&capitol_vers=2015 
 - validarea la verificarea agalitatii 
+
+
+Validarile noi le-am exportat aici - MD_CONTROL_2026.xlsx
+si schimba in folderul CONTROLS_CIS2 codurile noi 
