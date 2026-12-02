@@ -1,3 +1,6 @@
+-- CONTROL: 27-2
+-- FORM: 27; FORM_VERS: 2000; CONTROL_VERS: 2015
+-- PRIORITATEA: 1; STATUT: 1 (MD_CONTROL_2026.xlsx)
 SELECT
     'Col.1: Rind.2110 = ' || T.R2110 ||
     ' <> Rind.(2111+2112) = ' ||

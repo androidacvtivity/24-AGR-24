@@ -1,9 +1,6 @@
--- CONTROL: 27-080
--- FORM: 27 (24-AGR anual)
--- CAPITOL: 427; CAPITOL_VERS: 2015
--- Actualizare 2026, conform task2026/capitol_427_2015.txt
--- FORMULA: Rd.2170 COL1 = Rd.2171 COL1 + Rd.2172 COL1
--- PRIORITATEA: 2; STATUT: 1 (propuse)
+-- CONTROL: 27-4
+-- FORM: 27; FORM_VERS: 2000; CONTROL_VERS: 2015
+-- PRIORITATEA: 1; STATUT: 1 (MD_CONTROL_2026.xlsx)
 SELECT
     'Col.1: Rind.2170 = ' || T.R2170 ||
     ' <> Rind.(2171+2172) = ' ||
