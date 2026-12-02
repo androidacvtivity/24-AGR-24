@@ -17,3 +17,5 @@ Acum trebuie sa creiem validarile in CIS2 pentru anul 2026 incepem cu - autosuma
 
 Validarile noi le-am exportat aici - MD_CONTROL_2026.xlsx
 si schimba in folderul CONTROLS_CIS2 codurile noi 
+
+Acum facem pentru capitol_369_2015.txt - este capitolul 2.1 
