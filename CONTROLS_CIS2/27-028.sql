@@ -3,7 +3,7 @@
 -- CAPITOL: 371; CAPITOL_VERS: 2015
 -- Actualizare 2026, conform task2026/capitol_371_2015_v3.txt
 -- FORMULA: R1160 = R1110 + R1130 - R1150, COL(1,3,4,5,6,9)
--- PRIORITATEA: 1; STATUT: 1
+-- PRIORITATEA: 2; STATUT: 1
 SELECT
     'Col.' || T.NR_COLUMN || ': Rind.1160 = ' || T.R1160 ||
     ' <> Rind.(1110+1130-1150) = ' ||
